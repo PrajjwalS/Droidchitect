@@ -7,6 +7,7 @@ public final class BlackstarConstants {
     // ===== Device =====
     public static final int VENDOR_ID  = 0x27D4;
     public static final int PRODUCT_ID = 0x0013;
+    public static final int PRODUCT_ID_V3 = 0x0012;
 
     // ===== Indices ======
     public static final class Index {

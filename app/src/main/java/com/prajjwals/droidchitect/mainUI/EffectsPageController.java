@@ -323,6 +323,8 @@ public class EffectsPageController {
                     if (ampState.getModulationParam2() != value) {
                         ampState.setPatchDirty(true);
                         controller.setModulationParam2(value);
+                        ampState.setModulationParam2(value); // for V3
+                        refresh();
                     }
                 });
     }
@@ -354,40 +356,20 @@ public class EffectsPageController {
     }
 
     private void setupModulationTypeButtons() {
-
-        typePhaser.setOnClickListener(v -> {
-
-            if (ampState.getModulationType() != 0) {
-                ampState.setPatchDirty(true);
-                controller.setModulationType(0);
-            }
-        });
-
-        typeChorus.setOnClickListener(v -> {
-
-            if (ampState.getModulationType() != 1) {
-                ampState.setPatchDirty(true);
-                controller.setModulationType(1);
-            }
-        });
-
-        typeEnvelope.setOnClickListener(v -> {
-
-            if (ampState.getModulationType() != 2) {
-                ampState.setPatchDirty(true);
-                controller.setModulationType(2);
-            }
-        });
-
-        typeTremolo.setOnClickListener(v -> {
-
-            if (ampState.getModulationType() != 3) {
-                ampState.setPatchDirty(true);
-                controller.setModulationType(3);
-            }
-        });
+        typePhaser.setOnClickListener(v -> selectModulationType(0));
+        typeChorus.setOnClickListener(v -> selectModulationType(1));
+        typeEnvelope.setOnClickListener(v -> selectModulationType(2));
+        typeTremolo.setOnClickListener(v -> selectModulationType(3));
     }
 
+    private void selectModulationType(int type) {
+        if (ampState.getModulationType() != type) {
+            ampState.setPatchDirty(true);
+            controller.setModulationType(type);
+            ampState.setModulationType(type);   // update locally: some amps (e.g. ID:Core V3) do not echo the change back
+            refresh();
+        }
+    }
 
 
     // =========================================================
@@ -546,12 +528,14 @@ public class EffectsPageController {
                 if (ampState.isModulationEnabled() != isChecked) {
                     ampState.setPatchDirty(true);
                     controller.toggleMod(isChecked);
+                    ampState.setModulationEnabled(isChecked);   // V3 does not echo the change back
                 }
             } else if (currentEffect == EffectPage.DELAY) {
 
                 if (ampState.isDelayEnabled() != isChecked) {
                     ampState.setPatchDirty(true);
                     controller.toggleDelay(isChecked);
+                    ampState.setDelayEnabled(isChecked);   // V3 does not echo the change back
                 }
 
             } else if (currentEffect == EffectPage.REVERB) {
@@ -559,11 +543,13 @@ public class EffectsPageController {
                 if (ampState.isReverbEnabled() != isChecked) {
                     ampState.setPatchDirty(true);
                     controller.toggleReverb(isChecked);
+                    ampState.setReverbEnabled(isChecked);   // V3 does not echo the change back
                 }
             } else if (currentEffect == EffectPage.NOISE_GATE)  {
                 if (ampState.isNoiseGateEnabled() != isChecked) {
                     ampState.setPatchDirty(true);
                     controller.toggleNoiseGate(isChecked);
+                    ampState.setNoiseGateEnabled(isChecked);   // V3 does not echo the change back
                 }
             }
         });
@@ -606,6 +592,7 @@ public class EffectsPageController {
             if (ampState.getDelayLevel() != value) {
                 ampState.setPatchDirty(true);
                 controller.setDelayLevel(value);
+                ampState.setDelayLevel(value);    // V3
             }
         });
 
@@ -615,6 +602,7 @@ public class EffectsPageController {
             if (ampState.getDelayFeedback() != value) {
                 ampState.setPatchDirty(true);
                 controller.setDelayFeedback(value);
+                ampState.setDelayFeedback(value);    // V3
             }
         });
 
@@ -624,6 +612,7 @@ public class EffectsPageController {
             if (ampState.getDelayTime() != value) {
                 ampState.setPatchDirty(true);
                 controller.setDelayTime(value);
+                ampState.setDelayTime(value);    // V3
             }
         });
 
@@ -635,6 +624,7 @@ public class EffectsPageController {
             if (ampState.getReverbLevel() != value) {
                 ampState.setPatchDirty(true);
                 controller.setReverbLevel(value);
+                ampState.setReverbLevel(value);    // V3
             }
         });
 
@@ -644,6 +634,7 @@ public class EffectsPageController {
             if (ampState.getReverbSize() != value) {
                 ampState.setPatchDirty(true);
                 controller.setReverbSize(value);
+                ampState.setReverbSize(value);    // V3
             }
         });
 
@@ -654,6 +645,7 @@ public class EffectsPageController {
             if (ampState.getNoiseGateSensitivity() != value) {
                 ampState.setPatchDirty(true);
                 controller.setNoiseGateSensitivity(value);
+                ampState.setNoiseGateSensitivity(value);
             }
         });
 
@@ -662,6 +654,7 @@ public class EffectsPageController {
             if (ampState.getNoiseGateAmount() != value) {
                 ampState.setPatchDirty(true);
                 controller.setNoiseGateAmount(value);
+                ampState.setNoiseGateAmount(value);
             }
         });
 
@@ -673,6 +666,7 @@ public class EffectsPageController {
                 Log.d("FX_DEBUG", "SENDING MOD PARAM1=" + value);
                 ampState.setPatchDirty(true);
                 controller.setModulationParam1(value);
+                ampState.setModulationParam1(value);
             }
         });
 
@@ -680,6 +674,7 @@ public class EffectsPageController {
             if (ampState.getModulationParam2() != value) {
                 ampState.setPatchDirty(true);
                 controller.setModulationParam2(value);
+                ampState.setModulationParam2(value);
             }
         });
 
@@ -687,6 +682,7 @@ public class EffectsPageController {
             if (ampState.getModulationParam3() != value) {
                 ampState.setPatchDirty(true);
                 controller.setModulationParam3(value);
+                ampState.setModulationParam3(value);
             }
         });
 
@@ -694,6 +690,7 @@ public class EffectsPageController {
             if (ampState.getModulationParam4() != value) {
                 ampState.setPatchDirty(true);
                 controller.setModulationParam4(value);
+                ampState.setModulationParam4(value);
             }
         });
 
@@ -772,35 +769,19 @@ public class EffectsPageController {
     // =========================================================
 
     private void setupDelayTypeButtons() {
+        typeLinear.setOnClickListener(v -> selectDelayType(0));
+        typeAnalogue.setOnClickListener(v -> selectDelayType(1));
+        typeTape.setOnClickListener(v -> selectDelayType(2));
+        typeMulti.setOnClickListener(v -> selectDelayType(3));
+    }
 
-        typeLinear.setOnClickListener(v -> {
-
-            if (ampState.getDelayType() != 0) {
-                ampState.setPatchDirty(true);
-                controller.setDelayType(0);
-            }
-        });
-
-        typeAnalogue.setOnClickListener(v -> {
-            if (ampState.getDelayType() != 1) {
-                ampState.setPatchDirty(true);
-                controller.setDelayType(1);
-            }
-        });
-
-        typeTape.setOnClickListener(v -> {
-            if (ampState.getDelayType() != 2) {
-                ampState.setPatchDirty(true);
-                controller.setDelayType(2);
-            }
-        });
-
-        typeMulti.setOnClickListener(v -> {
-            if (ampState.getDelayType() != 3) {
-                ampState.setPatchDirty(true);
-                controller.setDelayType(3);
-            }
-        });
+    private void selectDelayType(int type) {
+        if (ampState.getDelayType() != type) {
+            ampState.setPatchDirty(true);
+            controller.setDelayType(type);
+            ampState.setDelayType(type);   // update locally: some amps (e.g. ID:Core V3) do not echo the change back
+            refresh();
+        }
     }
 
     private void refreshDelayTypeUI() {
@@ -857,63 +838,27 @@ public class EffectsPageController {
         }
     }
 
-    private void selectDelayType(Button selected) {
-
-        unselectType(typeLinear);
-        unselectType(typeAnalogue);
-        unselectType(typeTape);
-        unselectType(typeMulti);
-
-        selectType(selected);
-    }
-
     // =========================================================
     // REVERB TYPES
     // =========================================================
 
     private void setupReverbTypeButtons() {
-
-        typeRoom.setOnClickListener(v -> {
-
-            if (ampState.getReverbType() != 0) {
-                ampState.setPatchDirty(true);
-                controller.setReverbType(0);
-            }
-        });
-
-        typeHall.setOnClickListener(v -> {
-
-            if (ampState.getReverbType() != 1) {
-                ampState.setPatchDirty(true);
-                controller.setReverbType(1);
-            }
-        });
-
-        typeSpring.setOnClickListener(v -> {
-
-            if (ampState.getReverbType() != 2) {
-                ampState.setPatchDirty(true);
-                controller.setReverbType(2);
-            }
-
-        });
-
-        typePlate.setOnClickListener(v -> {
-
-            if (ampState.getReverbType() != 3) {
-                ampState.setPatchDirty(true);
-                controller.setReverbType(3);
-            }
-        });
+        typeRoom.setOnClickListener(v -> selectReverbType(0));
+        typeHall.setOnClickListener(v -> selectReverbType(1));
+        typeSpring.setOnClickListener(v -> selectReverbType(2));
+        typePlate.setOnClickListener(v -> selectReverbType(3));
     }
 
-    private void selectReverbType(Button selected) {
-        unselectType(typeRoom);
-        unselectType(typeHall);
-        unselectType(typeSpring);
-        unselectType(typePlate);
-        selectType(selected);
+    private void selectReverbType(int type) {
+        if (ampState.getReverbType() != type) {
+            ampState.setPatchDirty(true);
+            controller.setReverbType(type);
+            ampState.setReverbType(type);   // update locally: some amps (e.g. ID:Core V3) do not echo the change back
+            refresh();
+        }
     }
+
+
 
     // =========================================================
     // TYPE BUTTON STYLING
@@ -967,8 +912,6 @@ public class EffectsPageController {
                 (knobProgress / 100.0) * (max - min)
         );
     }
-
-
 
     private void showNoiseGate() {
 

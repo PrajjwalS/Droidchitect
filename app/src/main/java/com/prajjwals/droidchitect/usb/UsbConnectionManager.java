@@ -17,10 +17,9 @@ public class UsbConnectionManager {
     private static final String TAG = "USB_MANAGER";
     public static final String ACTION_USB_PERMISSION =
             "com.example.droidchitect.USB_PERMISSION";
-    private static final int VENDOR_ID = 0x27D4;
     private static final Set<Integer> SUPPORTED_PRODUCT_IDS = Set.of(
-                    0x0012, // ID:CORE V3
-                    0x0013  // ID:CORE V4
+            BlackstarConstants.PRODUCT_ID_V3, // ID:CORE V3
+            BlackstarConstants.PRODUCT_ID  // ID:CORE V4
             );
 
     private final Context contextRef;
@@ -63,6 +62,11 @@ public class UsbConnectionManager {
 
     public boolean isConnected() {
         return state == ConnectionState.CONNECTED;
+    }
+
+    public boolean isV3() {
+        return context != null
+                && context.device.getProductId() == BlackstarConstants.PRODUCT_ID_V3;
     }
 
     public void detectAndConnect() {
@@ -128,18 +132,20 @@ public class UsbConnectionManager {
     public void send(byte[] packet) {
         if (!isConnected()) return;
 
-        context.connection.bulkTransfer(
+        int sent = context.connection.bulkTransfer(
                 context.endpointOut,
                 packet,
                 packet.length,
                 1000
         );
+        Log.d(TAG, String.format("SEND param=0x%02X ctx=0x%02X value=%d -> %d",
+                packet[1], packet[3], packet[4] & 0xFF, sent));
     }
 
     // ===== INTERNAL =====
 
     private boolean isSupportedBlackstarAmp(UsbDevice device) {
-        return device.getVendorId() == VENDOR_ID
+        return device.getVendorId() == BlackstarConstants.VENDOR_ID
                 && SUPPORTED_PRODUCT_IDS.contains(device.getProductId());
     }
     private UsbDevice findTargetDevice() {
