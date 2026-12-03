@@ -371,6 +371,18 @@ public class PatchLoader {
                     if (shouldStop()) {
                         return;
                     }
+
+                    // ID:Core V3 does not echo commands back: ask the amp for its real state
+                    // before comparing (the init packet makes it send a full state dump).
+                    if (controller.isV3()) {
+                        controller.requestStateDump();
+                        try {
+                            Thread.sleep(VERIFY_INTERVAL_MS);   // dump arrives in ~5 ms
+                        } catch (InterruptedException e) {
+                            return;
+                        }
+                    }
+
                     int comm_delay = 0; // No delay except for 1st time
                     if (loop == 1)
                         comm_delay = COMMAND_DELAY_MS;

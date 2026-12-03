@@ -14,6 +14,12 @@ public class AmpController {
         this.usb = usb;
     }
 
+    public boolean isV3() { return usb.isV3(); }
+
+    public void requestStateDump() {
+        send(BlackstarEncoder.buildOutsiderInit());
+    }
+
     // ===== CORE SEND =====
 
     private void send(byte[] packet) {
